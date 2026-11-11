@@ -23,7 +23,7 @@ int main (int argc, char *argv[]) {
     bool is_window_tracking = false;
     SetTargetFPS(30);
     while (is_window_open(argv[1]) && !WindowShouldClose()) {
-        if (!is_window_tracking) {
+        if (!is_window_tracking &&  is_window_in_foreground(argv[1])) {
             start_time_for_stopwatch(now);
             is_window_tracking = true;
         }
@@ -49,7 +49,6 @@ int main (int argc, char *argv[]) {
         else {
             if (is_window_tracking){
                 pause_stopwatch(now);
-                start_time_for_stopwatch(now);
                 is_window_tracking = false;
             }
         }
