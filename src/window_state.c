@@ -12,10 +12,10 @@
         }
         if (env != NULL && (env[0] == 'w' || env[0] == 'W')) { //for wayland
             if (desktop_env[0] == 'K' || desktop_env[0] == 'k') { //for kde
-                bash_command = "kdotool getactivewindow getwindowname";
+                bash_command = "kdotool getactivewindow getwindowname 2>/dev/null";
             }
             else if (desktop_env[0] == 'g' || desktop_env[0] == 'G') { //for gnomme
-                bash_command = "gdbus call --session --dest org.gnome.Shell"
+                bash_command = "gdbus call --session --dest org.gnome.Shell "
                     "--object-path /org/gnome/Shell/Extensions/Windows "
                     "--method org.gnome.Shell.Extensions.Windows.List";
             }
@@ -54,6 +54,22 @@
     return is_running;
 } 
 #elif defined(_WIN32) || defined(_WIN64)
-    //TO-DO
+    #include <Windows.h>
+    bool is_window_in_foreground (char *target_application) {
+        char foreground_window [500];
+        GetWindowText(GetForegroundWindow(), foreground_window, 500);
+        if (strcasestr(buffer, target_application) != NULL) {
+            return true;
+        }
+        return false;
+    }
+
+    bool is_window_runnning (char *target_application) {
+        HWND hwnd = FindWindow (NULL, target_application);
+        if (HWND != NULL) {
+            return true;
+        }
+        return false;
+    }
 #endif
 
