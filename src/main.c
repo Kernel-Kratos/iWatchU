@@ -7,10 +7,16 @@
 #include "stopwatch.h"
 #include "window_state.h"
 
+int commands(int argc, char *argv[]);
+
 char *target_application; //for application open.
 char *target_process; //for window open. 
 
 int main (int argc, char *argv[1]) {
+    int command_return = commands(argc, argv);
+    if (command_return == 1) {
+        return 1;
+    }
     stopwatch_context *now = malloc(sizeof(stopwatch_context)); 
     now -> accumulated_time.tv_nsec = 0;
     now -> accumulated_time.tv_sec = 0;
@@ -95,6 +101,31 @@ int main (int argc, char *argv[1]) {
     }
     free (now);
     free (stopwatch_frontend);    
+    return 0;
+}
+
+int commands (int argc, char *argv[]) {
+    switch (argc) {
+        case 1: 
+            printf("Please provide name of the application/software you want to track.\n Or use iWatchu -h to get help.\n");
+            return 1;
+            break;
+        case 2:
+            if (strcmp(argv[1], "-h") == 0){ //i might need to use strcmp. :( 
+                printf("todo.\n");
+                return 1;
+            }
+            else {
+                printf("Now we start tracking %s \n", argv[1]);
+                target_process = argv[1];
+                target_application = argv[1];
+            }
+            break;
+        case 3:
+            target_process = argv[1];
+            target_application = argv[2];
+            break;
+    }
     return 0;
 }
 
